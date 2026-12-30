@@ -1,0 +1,90 @@
+# DingTalk AI Table one-click deployment adapter
+
+adapter_version: "2.0"
+platform:
+  name: "dingtalk_aitable"
+  workspace_reference: "<PRIVATE_WORKSPACE_REFERENCE>"
+  connector_reference: "<AUTHORIZED_DINGTALK_CONNECTOR>"
+  authorization_scope:
+    - create_base_or_workspace_resource
+    - create_tables
+    - create_fields
+    - create_views
+    - create_records
+    - create_automations
+    - read_execution_history
+    - update_records
+    - send_authorized_messages
+  require_user_confirmation_before_write: true
+
+naming:
+  prefix: "<CUSTOMER_PREFIX>"
+  collision_policy: "reuse_after_schema_check"
+
+records:
+  - key: onboarding_records
+    display_name: "Onboarding Records"
+    purpose: "One record per new hire"
+  - key: stage_catalog
+    display_name: "Stage Catalog"
+    purpose: "Stage and task definitions"
+  - key: role_mapping
+    display_name: "Role Mapping"
+    purpose: "Region, role, and responsible-person resolution"
+  - key: role_defaults
+    display_name: "Role Defaults"
+    purpose: "Fallback responsible-person rules"
+  - key: holiday_calendar
+    display_name: "Holiday Calendar"
+    purpose: "Working-day calculation"
+  - key: task_events
+    display_name: "Task Events"
+    purpose: "Push, reminder, submission, writeback, and retry audit trail"
+  - key: graduation_archive
+    display_name: "Graduation Archive"
+    purpose: "Final review and handoff records"
+  - key: field_dictionary
+    display_name: "Field Dictionary"
+    purpose: "Public field meaning and configuration notes"
+  - key: new_hire_feedback
+    display_name: "New-Hire Feedback"
+    purpose: "Feedback submissions"
+  - key: course_evaluation
+    display_name: "Course Evaluation"
+    purpose: "Learning evidence and evaluation"
+  - key: workflow_timeline
+    display_name: "Workflow Timeline"
+    purpose: "Deployment and task timeline"
+
+workflows:
+  - workflow_key: intake_role_resolution
+    trigger: record_created_or_identity_updated
+    action: resolve_roles_then_writeback
+  - workflow_key: task_generation
+    trigger: active_onboarding_record_ready
+    action: create_idempotent_task_events
+  - workflow_key: task_push
+    trigger: task_send_at_reached
+    action: resolve_recipient_then_send_once
+  - workflow_key: reminder_and_fallback
+    trigger: due_at_reached_without_completion
+    action: remind_then_escalate_or_fallback
+  - workflow_key: assignee_submission
+    trigger: authorized_form_or_task_submission
+    action: validate_submission_writeback_and_advance
+  - workflow_key: review_gate
+    trigger: review_required
+    action: collect_reviewer_decision
+  - workflow_key: day30_review
+    trigger: graduation_review_date_reached
+    action: generate_readiness_report_and_archive
+
+safety:
+  dry_run_first: true
+  preview_schema_before_creation: true
+  preview_message_recipients_before_send: true
+  stable_identity_required: true
+  idempotency_required: true
+  rollback_manifest_required: true
+  never_guess_recipient: true
+  never_use_name_as_only_writeback_key: true

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payment order",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["order_id", "customer_ref", "product_key", "product_version", "amount_minor", "currency", "request_key", "state", "created_at", "expires_at"],
+  "properties": {
+    "order_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{8,96}$"},
+    "customer_ref": {"type": "string", "minLength": 1, "maxLength": 128},
+    "product_key": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,80}$"},
+    "product_version": {"type": "string", "minLength": 1, "maxLength": 64},
+    "amount_minor": {"type": "integer", "minimum": 0},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "request_key": {"type": "string", "minLength": 16, "maxLength": 200},
+    "provider_order_id": {"type": "string", "maxLength": 200},
+    "provider_trade_id": {"type": "string", "maxLength": 200},
+    "state": {"enum": ["created", "payment_pending", "paid", "delivery_in_progress", "delivered", "expired", "refunding", "refunded", "cancelled", "payment_failed"]},
+    "entitlement_id": {"type": "string", "maxLength": 200},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "paid_at": {"type": "string", "format": "date-time"},
+    "delivered_at": {"type": "string", "format": "date-time"}
+  }
+}

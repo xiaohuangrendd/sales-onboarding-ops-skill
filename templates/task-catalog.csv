@@ -1,0 +1,11 @@
+﻿task_key,stage_key,task_type,default_owner_role,default_recipient_role,completion_evidence,reminder_pattern
+intake,identity,form,hr_partner,new_hire,validated intake record,one reminder after due date
+access,readiness,checklist,support,new_hire,access checklist,one reminder plus escalation
+context,introduction,notification,manager,new_hire,acknowledgement,one reminder
+learning,learning,training,training_owner,new_hire,assessment or completion record,scheduled reminder
+alignment,goals,meeting,manager,new_hire,meeting outcome,one reminder
+practice,readiness,practice,mentor,new_hire,practice evidence,one reminder
+review,early_review,review,manager,new_hire,review record,one reminder plus escalation
+feedback,early_feedback,form,manager,new_hire,feedback record,one reminder
+readiness_gate,customer_ready,approval,local_business_owner,new_hire,approval decision,one reminder plus escalation
+graduation,closure,approval,hr_partner,manager,graduation decision,one reminder

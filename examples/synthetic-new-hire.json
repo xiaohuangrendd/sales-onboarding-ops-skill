@@ -1,0 +1,17 @@
+{
+  "new_hire_id": "DEMO-001",
+  "full_name": "Alex Morgan",
+  "work_email_or_account_reference": "demo-account-001",
+  "country_or_region": "Example Region",
+  "job_family": "Sales",
+  "start_date": "2026-01-12",
+  "workflow_status": "active",
+  "manager_role": "manager",
+  "support_role": "support",
+  "local_business_owner_role": "local_business_owner",
+  "hr_partner_role": "hr_partner",
+  "hr_owner_role": "hr_owner",
+  "training_owner_role": "training_owner",
+  "mentor_role": "mentor",
+  "current_stage": "learning"
+}

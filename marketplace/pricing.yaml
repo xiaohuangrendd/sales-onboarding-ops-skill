@@ -1,0 +1,32 @@
+product_key: universal-sales-onboarding-ops
+display_name: Universal Sales Onboarding Ops
+currency: CNY
+products:
+  - sku: design_once
+    name: Onboarding workflow design
+    price_minor: 9900
+    unit: one_delivery
+    trial: one_synthetic_preview
+    status: draft
+  - sku: audit_once
+    name: Three-round onboarding audit
+    price_minor: 19900
+    unit: one_evidence_window
+    trial: one_synthetic_preview
+    status: draft
+  - sku: audit_subscription
+    name: Onboarding audit subscription
+    price_minor: 2990
+    unit: one_month
+    quota: 4_audits
+    status: draft
+
+launch_requirements:
+  - confirm_platform_native_billing_or_external_provider
+  - replace_prices_after_market_validation
+  - configure_merchant_and_payment_credentials_privately
+  - publish_privacy_policy_terms_and_refund_policy
+  - pass_platform_review
+  - complete_sandbox_payment_and_webhook_test
+  - verify_paid_before_delivery
+  - verify_refund_and_duplicate_payment_paths

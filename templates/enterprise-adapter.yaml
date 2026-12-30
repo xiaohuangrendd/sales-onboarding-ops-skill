@@ -1,0 +1,29 @@
+adapter_version: "1.0"
+platform:
+  name: "<vendor-or-internal-platform>"
+  workspace_reference: "<PRIVATE_REFERENCE>"
+  connector_reference: "<AUTHORIZED_CONNECTOR>"
+records:
+  onboarding_table: "<PRIVATE_TABLE_REFERENCE>"
+  identity_field: "<PRIVATE_FIELD_REFERENCE>"
+  status_field: "<PRIVATE_FIELD_REFERENCE>"
+roles:
+  manager: "<PRIVATE_ROLE_REFERENCE>"
+  local_business_owner: "<PRIVATE_ROLE_REFERENCE>"
+  support: "<PRIVATE_ROLE_REFERENCE>"
+  hr_partner: "<PRIVATE_ROLE_REFERENCE>"
+  hr_owner: "<PRIVATE_ROLE_REFERENCE>"
+  training_owner: "<PRIVATE_ROLE_REFERENCE>"
+  mentor: "<PRIVATE_ROLE_REFERENCE>"
+workflows:
+  - task_key: "<PUBLIC_TASK_KEY>"
+    private_workflow_reference: "<PRIVATE_WORKFLOW_REFERENCE>"
+    trigger: "<PRIVATE_TRIGGER_DEFINITION>"
+    recipient_role: "<PUBLIC_ROLE_KEY>"
+    send_marker: "<PRIVATE_FIELD_REFERENCE>"
+    completion_field: "<PRIVATE_FIELD_REFERENCE>"
+    idempotency_field: "<PRIVATE_FIELD_REFERENCE>"
+security:
+  data_residency: "<CUSTOMER_POLICY>"
+  audit_retention: "<CUSTOMER_POLICY>"
+  require_confirmation_for_writes: true
